@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -668,6 +668,52 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 			</div>
 		</div>
 		<style>
+.color-box-area {
+    margin-top: 10px;
+}
+
+.color-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.color-current {
+    font-size: 16px;
+    color: #333;
+    margin-left: 5px;
+}
+
+.color-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.color-thumb {
+    width: 65px;
+    height: 65px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.color-thumb.active {
+    border-color: #ff3b30; /* borda vermelha igual ao exemplo */
+}
+
+.color-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+			
 			.carousel-xz12b3 {
 				position: relative;
 				width: 100%;
@@ -881,7 +927,73 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 			<div class="e-con-inner">
 			</div>
 		</div>
-		<div class="elementor-element elementor-element-37058456 e-con-full e-flex e-con e-parent" data-id="37058456" data-element_type="container" data-settings="{" background_background":"classic"}"="">
+			<div class="color-box-area">
+
+    <div class="color-title">
+        cores:
+        <span id="colorName" class="color-current">Azul Bebê</span>
+    </div>
+
+    <div class="color-thumbs">
+        <div class="color-thumb active" data-index="0" data-color="Bege">
+            <img src="Captura de tela 2025-11-25 182611.png">
+        </div>
+
+        <div class="color-thumb" data-index="1" data-color="Bordo- claro">
+            <img src="Captura de tela 2025-11-25 185141.png">
+        </div>
+
+        <div class="color-thumb" data-index="2" data-color="Preto">
+            <img src="Captura de tela 2025-11-25 185146.png">
+        </div>
+
+        <div class="color-thumb" data-index="3" data-color="Roxo">
+            <img src="Captura de tela 2025-11-25 185201.png">
+        </div>
+
+        <div class="color-thumb" data-index="4" data-color="Azul Bebê">
+            <img src="Captura de tela 2025-11-25 185206.png">
+        </div>
+
+        <div class="color-thumb" data-index="5" data-color="Rosa Quartzo">
+            <img src="Captura de tela 2025-11-25 185213.png">
+        </div>
+    </div>
+</div><script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const track = document.querySelector(".carousel-track-xz12b3");
+    let index = 0;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    const thumbs = document.querySelectorAll(".color-thumb");
+    const colorName = document.getElementById("colorName");
+
+    thumbs.forEach(thumb => {
+        thumb.addEventListener("click", () => {
+
+            // Remove active dos outros
+            thumbs.forEach(t => t.classList.remove("active"));
+
+            // Adiciona active neste
+            thumb.classList.add("active");
+
+            // Atualiza nome da cor
+            colorName.textContent = thumb.getAttribute("data-color");
+
+            // Atualiza imagem do carrossel
+            index = parseInt(thumb.getAttribute("data-index"));
+            updateCarousel();
+        });
+    });
+
+});
+</script>
+
+<div class="elementor-element elementor-element-37058456 e-con-full e-flex e-con e-parent" data-id="37058456" data-element_type="container" data-settings="{" background_background":"classic"}"="">
 			<div class="elementor-element elementor-element-6e1f7cf0 e-con-full e-flex e-con e-child" data-id="6e1f7cf0" data-element_type="container">
 				<div class="elementor-element elementor-element-7879cb96 elementor-widget elementor-widget-image" data-id="7879cb96" data-element_type="widget" data-widget_type="image.default">
 					<div class="elementor-widget-container">
@@ -1568,7 +1680,7 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 						</div>
 					</div>
 				</div>
-				<!-- <div class="elementor-element elementor-element-3cc454a9 e-con-full e-flex e-con e-child" data-id="3cc454a9" data-element_type="container">
+				<div class="elementor-element elementor-element-3cc454a9 e-con-full e-flex e-con e-child" data-id="3cc454a9" data-element_type="container">
 					<div class="elementor-element elementor-element-3cccb5e2 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="3cccb5e2" data-element_type="widget" data-widget_type="divider.default">
 						<div class="elementor-widget-container">
 							<div class="elementor-divider">
@@ -1687,7 +1799,7 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 				<div class="elementor-element elementor-element-56fafe70 e-con-full e-flex e-con e-child" data-id="56fafe70" data-element_type="container">
 					<div class="elementor-element elementor-element-2b29be87 elementor-widget elementor-widget-image" data-id="2b29be87" data-element_type="widget" data-widget_type="image.default">
 						<div class="elementor-widget-container">
-							<img src="44.jpg" alt="" style="border-radius: 10px;">
+							<img src="dep7.webp" alt="" style="border-radius: 10px;">
 						</div>
 					</div>
 				</div>
@@ -1819,7 +1931,7 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 				<div class="elementor-element elementor-element-3ed803f0 e-con-full e-flex e-con e-child" data-id="3ed803f0" data-element_type="container">
 					<div class="elementor-element elementor-element-595150e4 elementor-widget elementor-widget-image" data-id="595150e4" data-element_type="widget" data-widget_type="image.default">
 						<div class="elementor-widget-container">
-							<img src="66.jpg" alt="" style="border-radius: 10px;">
+							<img src="dep8.webp" alt="" style="border-radius: 10px;">
 
 						</div>
 					</div>
@@ -1842,7 +1954,7 @@ src="https://www.facebook.com/tr?id=682084058063202&ev=PageView&noscript=1"
 							</div>
 						</div>
 					</div>
-				</div> -->
+				</div>
 				<div class="elementor-element elementor-element-2f26a25a e-con-full e-flex e-con e-child" data-id="2f26a25a" data-element_type="container">
 					<div class="elementor-element elementor-element-2e5dc124 elementor-widget elementor-widget-text-editor" data-id="2e5dc124" data-element_type="widget" data-widget_type="text-editor.default">
 						<div class="elementor-widget-container">
